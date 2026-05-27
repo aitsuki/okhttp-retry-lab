@@ -1,0 +1,20 @@
+plugins {
+    id 'application'
+}
+
+group = 'local.oktest'
+version = '1.0.0'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
+
+application {
+    mainClass = 'oktest.OkHttpRetryLab'
+}
+
+dependencies {
+    implementation "com.squareup.okhttp3:okhttp:${findProperty('okhttpVersion') ?: '5.3.2'}"
+}
